@@ -27,6 +27,13 @@ import random
 
 NULL_CHAR = chr(0)
 
+# LED color constants for spell categories
+LED_DAMAGE = "0xFF0000"       # Red - damage spells (Incendio, Expelliarmus, etc.)
+LED_CONTROL = "0xFFFF00"      # Yellow - control spells (Levioso, Accio, etc.)
+LED_FORCE = "0x8B00FF"        # Purple - force spells (Flipendo, Depulso, etc.)
+LED_UNFORGIVABLE = "0x006400" # Dark green - unforgivable curses
+LED_UTILITY = "0xFFFFFF"      # White - utility spells
+
 def write_report(report):
     with open('/dev/hidg0', 'rb+') as fd:
         fd.write(report.encode())
@@ -122,37 +129,44 @@ def main():
 #            transition = math.ceil(sleep * 10)
             if wand.spell == "protego":
                 print('protego spell detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(20)+NULL_CHAR*5) #press letter q
                 write_report(NULL_CHAR*8)
                 wand.spell = None
             if wand.spell == "changespells":
                 print('changle spells detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(54)+NULL_CHAR*5) #press letter ,
                 write_report(NULL_CHAR*8)
                 wand.spell = None
             if wand.spell == "ancient":
                 print('ancient spell detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(27)+NULL_CHAR*5) #press letter x
                 write_report(NULL_CHAR*8)
                 wand.spell = None
             if wand.spell == "revelio":
                 print('revelio spell detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(21)+NULL_CHAR*5) #press letter r
                 write_report(NULL_CHAR*8)
                 wand.spell = None
             if wand.spell == "basic":
                 print('basic spell detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(5)+NULL_CHAR*5) #press letter b
                 write_report(NULL_CHAR*8)
                 wand.spell = None
             if wand.spell == "ancient_throw":
                 print('ancient_throw spell detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(29)+NULL_CHAR*5) #press letter z
                 write_report(NULL_CHAR*8)
                 wand.spell = None
             #LEVEL 1 - FIRST ROW OF SPELLS
             if wand.spell == "expelliarmus":
                 print('expelliarmus spell detected')
+                wand.set_led(color=LED_DAMAGE)
                 write_report(NULL_CHAR*2+chr(58)+NULL_CHAR*5) #Changes to first row (F1)
                 write_report(NULL_CHAR*8)
                 write_report(NULL_CHAR*2+chr(30)+NULL_CHAR*5) #press number 1
@@ -160,6 +174,7 @@ def main():
                 wand.spell = None
             if wand.spell == "incendio":
                 print('incendio spell detected')
+                wand.set_led(color=LED_DAMAGE)
                 write_report(NULL_CHAR*2+chr(58)+NULL_CHAR*5) #Changes to first row (F1)
                 write_report(NULL_CHAR*8)                
                 write_report(NULL_CHAR*2+chr(31)+NULL_CHAR*5) #press number 2
@@ -168,6 +183,7 @@ def main():
                 wand.spell = None
             if wand.spell == "levioso":
                 print('levioso spell detected')
+                wand.set_led(color=LED_CONTROL)
                 write_report(NULL_CHAR*2+chr(58)+NULL_CHAR*5) #Changes to first row (F1)
                 write_report(NULL_CHAR*8)                
                 write_report(NULL_CHAR*2+chr(32)+NULL_CHAR*5) #press number 3
@@ -176,6 +192,7 @@ def main():
                 wand.spell = None
             if wand.spell == "accio":
                 print('accio spell detected')
+                wand.set_led(color=LED_CONTROL)
                 write_report(NULL_CHAR*2+chr(58)+NULL_CHAR*5) #Changes to first row (F1)
                 write_report(NULL_CHAR*8)                
                 write_report(NULL_CHAR*2+chr(33)+NULL_CHAR*5) #press number 4
@@ -185,12 +202,14 @@ def main():
             #LEVEL 2 -SECOND ROW OF SPELLS
             if wand.spell == "lumos":
                 print('lumos spell detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(59)+NULL_CHAR*5) #Changes to second row (F2)
                 write_report(NULL_CHAR*8)                
                 write_report(NULL_CHAR*2+chr(30)+NULL_CHAR*5) #press number 1
                 write_report(NULL_CHAR*8)
                 wand.spell = None
             if wand.spell == "nox":
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(59)+NULL_CHAR*5) #Changes to second row (F2)
                 write_report(NULL_CHAR*8)               
                 write_report(NULL_CHAR*2+chr(30)+NULL_CHAR*5)
@@ -199,6 +218,7 @@ def main():
                 wand.spell = None
             if wand.spell == "disillusionment":
                 print('dissillusionment charm detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(59)+NULL_CHAR*5) #Changes to second row (F2)
                 write_report(NULL_CHAR*8)                 
                 write_report(NULL_CHAR*2+chr(31)+NULL_CHAR*5) #press number 2
@@ -207,6 +227,7 @@ def main():
                 wand.spell = None
             if wand.spell == "reparo":
                 print('reparo spell detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(59)+NULL_CHAR*5) #Changes to second row (F2)
                 write_report(NULL_CHAR*8)                 
                 write_report(NULL_CHAR*2+chr(32)+NULL_CHAR*5) #press number 3
@@ -214,6 +235,7 @@ def main():
                 wand.spell = None
             if wand.spell == "avada_kedavra":
                 print('avada_kedavra spell detected')
+                wand.set_led(color=LED_UNFORGIVABLE)
                 write_report(NULL_CHAR*2+chr(59)+NULL_CHAR*5) #Changes to second row (F2)
                 write_report(NULL_CHAR*8)                 
                 write_report(NULL_CHAR*2+chr(33)+NULL_CHAR*5) #press number 4
@@ -222,6 +244,7 @@ def main():
             #LEVEL 3 - THIRD ROW OF SPELLS
             if wand.spell == "locomotor":
                 print('locomotor spell detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(60)+NULL_CHAR*5) #Changes to third row (F3)
                 write_report(NULL_CHAR*8)                 
                 write_report(NULL_CHAR*2+chr(30)+NULL_CHAR*5) #press number 1
@@ -229,6 +252,7 @@ def main():
                 wand.spell = None
             if wand.spell == "flipendo":
                 print('flipendo spell detected')
+                wand.set_led(color=LED_FORCE)
                 write_report(NULL_CHAR*2+chr(60)+NULL_CHAR*5) #Changes to third row (F3)
                 write_report(NULL_CHAR*8)                  
                 write_report(NULL_CHAR*2+chr(31)+NULL_CHAR*5) #press number 2
@@ -236,6 +260,7 @@ def main():
                 wand.spell = None
             if wand.spell == "conjuring_spell":
                 print('reparo spell detected')
+                wand.set_led(color=LED_UTILITY)
                 write_report(NULL_CHAR*2+chr(60)+NULL_CHAR*5) #Changes to third row (F3)
                 write_report(NULL_CHAR*8)                  
                 write_report(NULL_CHAR*2+chr(32)+NULL_CHAR*5) #press number 3
@@ -244,6 +269,7 @@ def main():
                 wand.spell = None
             if wand.spell == "wingardium_leviosa":
                 print('wingardium_leviosa spell detected')
+                wand.set_led(color=LED_CONTROL)
                 write_report(NULL_CHAR*2+chr(60)+NULL_CHAR*5) #Changes to third row (F3)
                 write_report(NULL_CHAR*8)                
                 write_report(NULL_CHAR*2+chr(33)+NULL_CHAR*5) #press number 3
@@ -253,6 +279,7 @@ def main():
             #LEVEL 4 -Fourth ROW OF SPELLS
             if wand.spell == "depulso":
                 print('depulso spell detected')
+                wand.set_led(color=LED_FORCE)
                 write_report(NULL_CHAR*2+chr(61)+NULL_CHAR*5) #Changes to fourth row (F4)
                 write_report(NULL_CHAR*8)                  
                 write_report(NULL_CHAR*2+chr(30)+NULL_CHAR*5) #press number 1
@@ -260,6 +287,7 @@ def main():
                 wand.spell = None
             if wand.spell == "glacius":
                 print('Glacius spell detected')
+                wand.set_led(color=LED_CONTROL)
                 write_report(NULL_CHAR*2+chr(61)+NULL_CHAR*5) #Changes to fourth row (F4)
                 write_report(NULL_CHAR*8)                     
                 write_report(NULL_CHAR*2+chr(31)+NULL_CHAR*5) #press number 2
@@ -268,6 +296,7 @@ def main():
                 wand.spell = None
             if wand.spell == "descendo":
                 print('descendo spell detected')
+                wand.set_led(color=LED_FORCE)
                 write_report(NULL_CHAR*2+chr(61)+NULL_CHAR*5) #Changes to fourth row (F4)
                 write_report(NULL_CHAR*8)                     
                 write_report(NULL_CHAR*2+chr(32)+NULL_CHAR*5) #press number 3
@@ -276,6 +305,7 @@ def main():
                 wand.spell = None
             if wand.spell == "crucio":
                 print('crucio spell detected')
+                wand.set_led(color=LED_UNFORGIVABLE)
                 write_report(NULL_CHAR*2+chr(61)+NULL_CHAR*5) #Changes to fourth row (F4)
                 write_report(NULL_CHAR*8)                     
                 write_report(NULL_CHAR*2+chr(33)+NULL_CHAR*5) #press number 4
